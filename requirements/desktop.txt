@@ -1,0 +1,3 @@
+# PySide6 Essentials includes Qt Quick, QtTest and qmllint.
+PySide6-Essentials==6.12.1 ; python_version >= "3.10"
+PySide6-Essentials==6.8.2.1 ; python_version < "3.10"

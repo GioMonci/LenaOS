@@ -1,0 +1,2 @@
+# Desktop installation. Raspberry Pi OS uses requirements/pi.apt.
+-r requirements/desktop.txt

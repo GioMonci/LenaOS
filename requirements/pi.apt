@@ -1,0 +1,12 @@
+python3-pyside6.qtquick
+python3-pyside6.qttest
+qml6-module-qtqml
+qml6-module-qtqml-models
+qml6-module-qtqml-workerscript
+qml6-module-qtquick
+qml6-module-qtquick-window
+qml6-module-qtquick-controls
+qml6-module-qtquick-templates
+libqt6opengl6
+qt6-svg-plugins
+fonts-dejavu-core
