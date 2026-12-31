@@ -26,6 +26,21 @@ Keep the touch controller at its native orientation. After deployment,
 check that the logo is at the top left and both bottom buttons respond
 where tapped.
 
+### Outer case screws
+
+The [Touch Display V1 drawing](https://pip.raspberrypi.com/documents/RP-008246-DS)
+marks four outer M3 holes for the case and four inner M2.5 holes for the
+board. Use M3 × 0.5 machine screws for the outer tabs. Measure the
+thickness from the screw head's seat in the plastic to the tab and the
+clearance underneath before choosing a length. The drawing shows only
+2.5 mm of nominal tab height. Leave clearance between the screw tip and
+the display back. The original case screw length is unconfirmed.
+
+For example, if the plastic at the mounting hole is 2 mm thick, a
+4 mm pan-head screw projects 2 mm past it. Check that projection with
+the shell off and compare it with the gap on the actual panel. Use a
+shorter screw or an M3 washer if the tip could contact the panel.
+
 ## Display and touch
 
 The [foreground demo](development.md#run-on-the-pi) launched through

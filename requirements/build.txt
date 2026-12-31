@@ -1,0 +1,3 @@
+# Optional desktop packaging tools. Keep these off the Pi.
+-r desktop.txt
+PyInstaller==6.22.3

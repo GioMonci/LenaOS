@@ -9,7 +9,8 @@ simulated readings. Python owns the state and QML draws the interface.
 | --- | --- |
 | Change the UI or temperature logic | [Architecture and Qt bindings](.agents/docs/architecture.md) |
 | Check the target board, display or planned probes | [Hardware](.agents/docs/hardware.md) |
-| Install dependencies, run locally or troubleshoot the Pi | [Development](.agents/docs/development.md) |
+| Run, test or package on Windows, macOS or Linux | [Desktop development](.agents/docs/development.md#desktop) |
+| Set up or troubleshoot the Pi | [Raspberry Pi deployment](.agents/docs/development.md#run-on-the-pi) |
 | Check progress or plan the next milestone | [Roadmap](.agents/docs/roadmap.md) |
 | Check a change | [Verify skill](.agents/skills/verify/SKILL.md) |
 | Transfer the demo and run it over SSH | [Deploy skill](.agents/skills/deploy/SKILL.md) |

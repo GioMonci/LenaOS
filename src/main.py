@@ -3,7 +3,7 @@ import signal
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -48,7 +48,7 @@ def load_ui():
     smoker = SimulatedSmoker(engine)
     engine.setInitialProperties({"smoker": smoker, "displayRotation": int(rotation)})
     qml = Path(__file__).resolve().parent / "ui" / "Main.qml"
-    engine.load(str(qml))
+    engine.load(QUrl.fromLocalFile(str(qml)))
     if not engine.rootObjects():
         raise SystemExit(f"Failed to load {qml}. See the Qt errors above.")
     return engine

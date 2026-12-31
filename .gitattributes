@@ -1,0 +1,3 @@
+# Keep Pi files usable when transferred from a Windows checkout.
+deploy/** text eol=lf
+requirements/*.apt text eol=lf
