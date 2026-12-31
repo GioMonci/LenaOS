@@ -8,9 +8,23 @@
 | OS | Raspberry Pi OS Lite, Debian 13 Trixie, Python 3.13.5 |
 | Qt | PySide6 6.8.2.1 imports, EGLFS plugin present |
 | Graphics | `/dev/dri/card0` and `/dev/dri/renderD128` |
-| Screen | DSI-1 connected at 800 × 480 in landscape |
+| Screen | Original Raspberry Pi 7-inch Touch Display (V1), 800 × 480 landscape on DSI-1 |
+| Mount | Pi 3B+ on the display conversion board's standoffs in a OneNineDesign-style case |
 | Touch | FT5x06 detected. Let Qt discover the input device dynamically. |
 | SPI | SPI0 enabled with `/dev/spidev0.0` and `/dev/spidev0.1` |
+
+## Mounting and orientation
+
+The [original Touch Display](https://www.raspberrypi.com/documentation/accessories/display.html)
+has a conversion board under the Pi. The ribbon cable carries display and
+touch data. The Pi's ports line up with the enclosure cutouts, but the
+panel's native image is upside down when the case stands upright.
+
+Leave the assembly in place. The [Pi service](../../deploy/lenaos@.service)
+requests a [180° rotation](development.md#display-rotation) in LeñaOS.
+Keep the touch controller at its native orientation. After deployment,
+check that the logo is at the top left and both bottom buttons respond
+where tapped.
 
 ## Display and touch
 

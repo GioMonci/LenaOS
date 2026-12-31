@@ -1,3 +1,4 @@
+import os
 import signal
 import sys
 from pathlib import Path
@@ -38,10 +39,14 @@ class SimulatedSmoker(QObject):
 
 
 def load_ui():
+    rotation = os.getenv("LENAOS_ROTATION", "0")
+    if rotation not in ("0", "180"):
+        raise SystemExit("LENAOS_ROTATION must be 0 or 180 degrees.")
+
     engine = QQmlApplicationEngine()
     # Parenting the model to the engine keeps it alive for the life of the UI.
     smoker = SimulatedSmoker(engine)
-    engine.setInitialProperties({"smoker": smoker})
+    engine.setInitialProperties({"smoker": smoker, "displayRotation": int(rotation)})
     qml = Path(__file__).resolve().parent / "ui" / "Main.qml"
     engine.load(str(qml))
     if not engine.rootObjects():

@@ -1,5 +1,6 @@
 import os
 import unittest
+from unittest.mock import patch
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 os.environ["QT_QUICK_BACKEND"] = "software"
@@ -13,13 +14,26 @@ from src.main import load_ui
 
 
 class TouchTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QGuiApplication([])
+
     def test_temperature_buttons(self):
-        app = QGuiApplication([])
-        self.assertEqual(app.platformName(), "offscreen")
+        with patch.dict(os.environ):
+            os.environ.pop("LENAOS_ROTATION", None)
+            self.check_buttons(0)
+
+    def test_rotated_temperature_buttons(self):
+        with patch.dict(os.environ, LENAOS_ROTATION="180"):
+            self.check_buttons(180)
+
+    def check_buttons(self, rotation):
+        self.assertEqual(self.app.platformName(), "offscreen")
         engine = load_ui()
         window = engine.rootObjects()[0]
         self.assertTrue(QTest.qWaitForWindowExposed(window, 2000))
         self.assertEqual(window.size(), QSize(800, 480))
+        self.assertEqual(window.contentItem().rotation(), rotation)
         self.assertFalse(window.grabWindow().isNull())
 
         pit = window.findChild(QQuickItem, "PITReading")

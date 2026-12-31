@@ -6,6 +6,7 @@
 - [x] Test desktop rendering and synthetic button taps on the Mac.
 - [x] Verify fullscreen EGLFS, touch alignment and clean shutdown on the Pi.
 - [x] Verify `lena quit` and automatic startup after a Pi reboot without login.
+- [ ] Confirm the 180° view and both touch targets on the mounted Display V1.
 
 ## Next
 

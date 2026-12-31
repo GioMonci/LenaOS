@@ -23,6 +23,18 @@ Keep the binding intact. Assigning a value directly to the gauge's
 stops filling at 500°F for pit and 250°F for meat. The digits show the
 actual simulated value.
 
+## Display rotation
+
+Python reads `LENAOS_ROTATION` once at launch and passes the angle to QML
+as the required integer property `displayRotation`. It stays fixed for the
+life of the window, so it needs no change signal.
+
+The binding `contentItem.rotation: displayRotation` rotates the entire
+800 × 480 scene around its center. Qt Quick uses the same transform to
+map touches into button coordinates. A second touch rotation would undo
+that mapping. The [EGLFS rotation variable](https://doc.qt.io/qt-6.8/embedded-linux.html)
+doesn't rotate OpenGL-backed Qt Quick windows.
+
 ## Event loop
 
 The same QML window runs on the desktop and fullscreen with EGLFS. The

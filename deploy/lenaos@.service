@@ -9,6 +9,7 @@ User=%i
 WorkingDirectory=~
 Environment=QT_QPA_PLATFORM=eglfs
 Environment=QT_QPA_EGLFS_HIDECURSOR=1
+Environment=LENAOS_ROTATION=180
 ExecStart=/usr/bin/python3 LenaOS/src/main.py
 KillSignal=SIGINT
 Restart=on-failure

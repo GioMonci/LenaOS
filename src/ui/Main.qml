@@ -5,6 +5,7 @@ Window {
     id: root
 
     required property var smoker
+    required property int displayRotation
 
     title: "LeñaOS"
     minimumWidth: 800
@@ -12,6 +13,7 @@ Window {
     maximumWidth: minimumWidth
     maximumHeight: minimumHeight
     color: "#171819"
+    contentItem.rotation: displayRotation
     visibility: Qt.platform.pluginName === "eglfs" ? Window.FullScreen : Window.Windowed
 
     Item {

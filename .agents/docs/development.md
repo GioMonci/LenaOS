@@ -54,7 +54,7 @@ Run the offscreen check. If the boot service is active, stop it with
 ```sh
 cd ~/LenaOS-demo
 python3 -m unittest discover -s tests -v
-QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_HIDECURSOR=1 python3 src/main.py
+LENAOS_ROTATION=180 QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_HIDECURSOR=1 python3 src/main.py
 ```
 
 Check the screen edges, the SIMULATED label and both buttons. A tap on
@@ -105,6 +105,29 @@ startup enabled.
 To stop the display and disable future boot startup, run
 `sudo systemctl disable --now "lenaos@$(id -un).service"`. Restore both
 with `sudo systemctl enable --now "lenaos@$(id -un).service"`.
+
+## Display rotation
+
+LeñaOS accepts `LENAOS_ROTATION=0` or `180`. Direct launches default to 0°.
+The [Pi service](../../deploy/lenaos@.service) uses 180° for the
+[current enclosure](hardware.md#mounting-and-orientation). This setting
+affects the app only. Leave the Linux console and touch settings alone.
+
+Preview the inverted image locally with `LENAOS_ROTATION=180 .venv/bin/python src/main.py`.
+After copying the updated code and unit to `~/LenaOS` on an existing Pi,
+run `~/LenaOS/deploy/install` once to replace the installed unit and restart
+the service. A restart alone would reuse the old unit.
+
+For an upright enclosure, run `sudo systemctl edit "lenaos@$(id -un).service"`
+on the Pi and save this override above the editor's separator.
+
+```ini
+[Service]
+Environment=LENAOS_ROTATION=0
+```
+
+Run `lena restart` to apply it. Change the override to `180` to flip back.
+Verify the orientation and tap both buttons on the actual panel.
 
 ## Troubleshooting
 
