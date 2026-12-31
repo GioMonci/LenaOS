@@ -12,11 +12,17 @@
 | Touch | FT5x06 detected. Let Qt discover the input device dynamically. |
 | SPI | SPI0 enabled with `/dev/spidev0.0` and `/dev/spidev0.1` |
 
-## Physical checks still open
+## Display and touch
 
-Use the [Pi launch instructions](development.md#run-on-the-pi) to verify
-Qt Quick imports, EGLFS/KMS rendering, device access, orientation and tap
-alignment. Plugin presence alone cannot confirm display operation.
+The [foreground demo](development.md#run-on-the-pi) launched through
+EGLFS on the 800 × 480 DSI panel. Qt reported Broadcom VC4 V3D 2.1 and
+OpenGL ES 2.0. Both touch targets worked on the panel and Ctrl+C over SSH
+exited cleanly.
+
+The offscreen smoke test passed on the Pi. The [boot service](development.md#start-on-boot)
+ran under the normal Pi account. The operator confirmed that `lena quit`
+stopped the display and that it returned automatically after a reboot
+without an SSH login.
 
 ## Planned probes
 

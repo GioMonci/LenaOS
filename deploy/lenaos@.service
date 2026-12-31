@@ -1,0 +1,18 @@
+[Unit]
+Description=LeñaOS touchscreen for %i
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=%i
+WorkingDirectory=~
+Environment=QT_QPA_PLATFORM=eglfs
+Environment=QT_QPA_EGLFS_HIDECURSOR=1
+ExecStart=/usr/bin/python3 LenaOS/src/main.py
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

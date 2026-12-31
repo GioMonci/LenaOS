@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -eq 0 ] || [ ! -f "$HOME/LenaOS/src/main.py" ]; then
+    echo "Run this as the Pi user with LeñaOS checked out in ~/LenaOS." >&2
+    exit 1
+fi
+
+cd "$HOME/LenaOS"
+unit="lenaos@$(id -un).service"
+
+sudo apt-get install -y --no-upgrade $(cat requirements/pi.apt)
+/usr/bin/python3 -m unittest discover -s tests -v
+
+sudo install -m 644 deploy/lenaos@.service /etc/systemd/system/
+sudo install -m 755 deploy/lena /usr/local/bin/
+sudo systemctl daemon-reload
+sudo systemctl enable "$unit"
+sudo systemctl restart "$unit"

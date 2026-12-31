@@ -48,7 +48,8 @@ sudo apt update
 sudo apt install $(cat requirements/pi.apt)
 ```
 
-Run the offscreen check, then start fullscreen on the attached DSI display.
+Run the offscreen check. If the boot service is active, stop it with
+`lena quit` before launching a foreground copy on the DSI display.
 
 ```sh
 cd ~/LenaOS-demo
@@ -59,6 +60,51 @@ QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_HIDECURSOR=1 python3 src/main.py
 Check the screen edges, the SIMULATED label and both buttons. A tap on
 Test +5°F should change the pit from 250°F to 255°F. Reset should restore
 250°F. Meat should stay at 164°F. Press Ctrl+C in SSH to stop.
+
+## Start on boot
+
+Use a dedicated checkout in `~/LenaOS` for the service. The separate
+`~/LenaOS-demo` directory above is for temporary foreground tests. Only
+one EGLFS process can own the screen, so stop the other one first.
+
+If the Pi has no checkout yet, run this in the Pi shell.
+
+```sh
+git clone https://github.com/GioMonci/LenaOS.git ~/LenaOS
+```
+
+With the [installer](../../deploy/install) present, run these as the normal
+Pi user. The installer uses sudo for package and service operations.
+
+```sh
+cd ~/LenaOS
+sudo apt update
+./deploy/install
+lena status
+```
+
+The installer checks the dependencies, runs the offscreen test and installs
+[the service](../../deploy/lenaos@.service) and [the control command](../../deploy/lena).
+Run it again after changing the service or the command. For Python or QML
+changes in the checkout, use `lena restart`.
+
+| SSH command | Effect |
+| --- | --- |
+| `lena quit` | Stop the display until started again or the Pi reboots |
+| `lena start` | Start the display now |
+| `lena restart` | Reload the application from disk |
+| `lena status` | Show the service state |
+| `lena logs` | Show the last 30 journal entries |
+
+The service runs under the account that installed it. SSH disconnects
+leave it running. Ctrl+C affects the foreground terminal process. For
+the service, `lena quit` asks systemd to [send SIGINT](https://manpages.debian.org/trixie/systemd/systemd.kill.5.en.html),
+which uses the same Qt shutdown handler. An intentional stop leaves boot
+startup enabled.
+
+To stop the display and disable future boot startup, run
+`sudo systemctl disable --now "lenaos@$(id -un).service"`. Restore both
+with `sudo systemctl enable --now "lenaos@$(id -un).service"`.
 
 ## Troubleshooting
 

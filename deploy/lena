@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+unit="lenaos@$(id -un).service"
+case "${1:-status}" in
+    start|restart|stop) exec sudo systemctl "$1" "$unit" ;;
+    quit) exec sudo systemctl stop "$unit" ;;
+    status) exec systemctl --no-pager status "$unit" ;;
+    logs) exec journalctl --no-pager -u "$unit" -n 30 ;;
+    *) echo "Usage: lena [start|quit|stop|restart|status|logs]" >&2; exit 2 ;;
+esac
